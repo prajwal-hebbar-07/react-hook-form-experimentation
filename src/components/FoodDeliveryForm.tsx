@@ -5,8 +5,17 @@ interface FoodDeliveryFormInterface {
   mobile: string;
 }
 
+interface FoodDeliveryFormErrorsInterface {
+  customerName: string;
+  mobile: string;
+}
+
 const FoodDeliveryForm = () => {
   const [values, setValues] = useState<FoodDeliveryFormInterface>({
+    customerName: "",
+    mobile: "",
+  });
+  const [errors, setErrors] = useState<FoodDeliveryFormErrorsInterface>({
     customerName: "",
     mobile: "",
   });
@@ -16,9 +25,31 @@ const FoodDeliveryForm = () => {
     setValues({ ...values, [name]: value });
   };
 
+  const validateForm = () => {
+    const tempErrors: FoodDeliveryFormErrorsInterface = {
+      customerName: "",
+      mobile: "",
+    };
+    if (values.customerName === "") {
+      tempErrors.customerName = "Customer Name is Empty";
+    }
+    if (values.mobile === "") {
+      tempErrors.mobile = "Mobile Number is Empty";
+    }
+
+    setErrors(tempErrors);
+    console.log(tempErrors);
+    return Object.values(errors).every((x) => x === "");
+  };
+
   const onSubmit = (e: SyntheticEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log(values);
+    const validation = validateForm();
+    if (validation) {
+      console.log("Form is Invalid");
+    } else {
+      console.log("Form Values: ", values);
+    }
   };
 
   return (
