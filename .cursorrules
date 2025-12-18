@@ -1,0 +1,70 @@
+# Cursor Configuration
+
+## Tab Completion
+
+Tab completion is disabled for this project. Do not use tab completion features.
+
+## General Rules
+
+- Always follow semantic commit message format when generating commit messages
+- Provide detailed bullet points explaining changes in commit messages
+
+## Commit Message Rules
+
+When generating commit messages, follow these semantic commit message guidelines:
+
+### Format:
+
+```
+<type>(<scope>): <short single line description>
+
+- <bullet point 1 with more details>
+- <bullet point 2 with more details>
+- <bullet point 3 with more details>
+```
+
+### Commit Types:
+
+- `feat`: A new feature
+- `fix`: A bug fix
+- `docs`: Documentation only changes
+- `style`: Changes that do not affect the meaning of the code (white-space, formatting, missing semi-colons, etc)
+- `refactor`: A code change that neither fixes a bug nor adds a feature
+- `perf`: A code change that improves performance
+- `test`: Adding missing tests or correcting existing tests
+- `build`: Changes that affect the build system or external dependencies
+- `ci`: Changes to CI configuration files and scripts
+- `chore`: Other changes that don't modify src or test files
+- `revert`: Reverts a previous commit
+
+### Scope (optional):
+
+The scope should be the area of the codebase affected (e.g., `auth`, `ui`, `api`, `config`)
+
+### Examples:
+
+```
+feat(auth): add user authentication system
+
+- Implement login and registration forms
+- Add JWT token management
+- Create protected route components
+- Add authentication context provider
+```
+
+```
+fix(ui): resolve button alignment issue in mobile view
+
+- Fix flexbox layout for mobile screens
+- Adjust padding and margins for better spacing
+- Update responsive breakpoints
+```
+
+```
+refactor(api): restructure API service layer
+
+- Extract API calls into separate service modules
+- Implement consistent error handling
+- Add request/response interceptors
+- Update all components to use new service structure
+```
